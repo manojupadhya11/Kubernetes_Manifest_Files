@@ -1,0 +1,23 @@
+kind: Deployment
+metadata:
+  name: checker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: checker
+  template:
+    metadata:
+      labels:
+        app: checker
+    spec:
+      containers:
+        - name: web
+          image: nginx:alpine
+          livenessProbe:
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            exec:
+              command:
+                - cat
+                - /etc/nginx/nginx.conf
