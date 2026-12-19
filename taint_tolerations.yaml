@@ -1,0 +1,14 @@
+#kubectl taint node kind-worker2 dedicated=logging:NoSchedule
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-tolerant
+spec:
+  tolerations:
+    - key: dedicated
+      operator: Equal
+      value: logging
+      effect: NoSchedule
+  containers:
+    - name: log
+      image: nginx:alpine
