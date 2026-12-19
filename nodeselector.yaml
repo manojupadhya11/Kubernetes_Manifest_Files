@@ -1,0 +1,11 @@
+#kubectl label node kind-worker disktype=ssd 
+apiVersion: v1
+kind: Pod
+metadata:
+  name: db
+spec:
+  nodeSelector:
+    disktype: ssd
+  containers:
+    - name: db
+      image: nginx:alpine
