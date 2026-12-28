@@ -1,0 +1,22 @@
+Project: make an app production-ready
+The orders app from the last project runs, but it is bare: no config, no secrets, no health checks, no resource guardrails. Your job is to bring it up to the standard you would actually ship. You will rebuild the orders Deployment with everything a real service needs, then prove you can update it with no downtime.
+
+Use nginx:alpine tags for the app in this project (nginx answers on path / at port 80, which makes it easy to health-check).
+
+What to build
+Work with manifests under /root and apply them.
+
+A ConfigMap named orders-config with:
+APP_GREETING = hello
+APP_TIER = prod
+A Secret named orders-secret with a key API_TOKEN (any value).
+A Deployment named orders with 2 replicas, where the container:
+starts on image nginx:1.25-alpine
+loads every key from orders-config using envFrom
+has an environment variable API_TOKEN whose value comes from the orders-secret Secret
+has a liveness probe and a readiness probe (httpGet on / at port 80)
+sets resource requests and limits for cpu and memory (keep them small, for example 50m/32Mi requests and 200m/128Mi limits)
+Once it is running, roll out an update that changes the image to nginx:1.27-alpine, and wait until all replicas are ready on the new version.
+Every piece here has its own topic: ConfigMaps, Secrets, config injection, health probes, resources, and rolling updates. This project is where you put them together on one Deployment.
+
+Press Submit when the app is fully configured and rolled out to the new version.

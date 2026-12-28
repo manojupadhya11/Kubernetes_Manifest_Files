@@ -1,0 +1,25 @@
+    1  vim project-conifg.yaml
+    2  kubectl apply -f project-conifg.yaml 
+    3  vim secret.yaml
+    4  kubectl apply -f secret.yaml 
+    5  vim app.yaml
+    6  kubectl apply -f app.yaml 
+    7  kubectl get all
+    8  kubectl get pods
+    9  kubectl describe deployment orders
+   10  kubectl get pods
+   11  kubectl describe pod orders-68db5d4db6-g9s8c
+   12  kubectl get configmap
+   13  vim project-conifg.yaml 
+   14  kubectl apply -f project-conifg.yaml 
+   15  kubectl apply -f app.yaml 
+   16  kubectl get pods
+   17  kubectl get configmap orders-config -o yaml
+   18  kubectl get secret orders-secret
+   19  kubectl get deployment orders -o yaml
+   20  kubectl get pods -l app=orders
+   21  kubectl get deployment orders   -o jsonpath='{.spec.replicas}{" replicas | "}{.spec.template.spec.containers[0].image}{"\n"}'
+   22  kubectl get deployment orders -o jsonpath='{.spec.template.spec.containers[0].livenessProbe.httpGet.path}{"\n"}{.spec.template.spec.containers[0].readinessProbe.httpGet.path}{"\n"}{.spec.template.spec.containers[0].resources}{"\n"}'
+   23  kubectl set image deployment/orders orders=nginx:1.27-alpine
+   24  kubectl rollout status deployment/orders
+   25  history
