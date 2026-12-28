@@ -1,0 +1,21 @@
+Project: build a multi-tier stack
+This is the capstone. You are a DevOps engineer at esc bash setting up a small three-tier application on Kubernetes: a web frontend, a backend API, and a data store that keeps its data on persistent storage. Each tier is its own Deployment, and Services wire them together.
+
+You will use three small public images:
+
+frontend: nginx:alpine
+backend: hashicorp/http-echo:latest, served with the args ["-text=esc bash api", "-listen=:5678"]
+data store: redis:7-alpine
+What to build
+Work with manifests under /root and apply them.
+
+A Secret named api-secret with a key API_TOKEN (any value).
+A PersistentVolumeClaim named cache-data (a small size such as 200Mi is fine).
+The data tier: a Deployment named cache (1 replica) running redis:7-alpine, mounting the cache-data PVC at /data, plus a Service named cache on port 6379.
+The backend tier: a Deployment named api (1 replica) running hashicorp/http-echo:latest with the args above so it serves esc bash api on port 5678, plus a Service named api on port 80 forwarding to 5678. The api container must read an environment variable API_TOKEN from the api-secret Secret.
+The frontend tier: a Deployment named web (1 replica) running nginx:alpine, plus a Service named web on port 80.
+When everything is up, the PVC is Bound, all three Deployments are ready, and from inside the cluster http://api returns esc bash api while http://web returns the nginx page.
+
+This pulls together the whole skill: Deployments, Services, a Secret, persistent storage with a PVC, and multi-part apps. If you want to prove the ideas to yourself, delete a pod and watch it heal, or roll out a new image on web with no downtime.
+
+Press Submit when all three tiers are running and wired together.
