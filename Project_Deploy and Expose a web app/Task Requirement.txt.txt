@@ -1,0 +1,26 @@
+Project: deploy and expose a web app
+You are a DevOps engineer at esc bash. A developer has an app packaged as a container image and needs it running on Kubernetes: several copies for reliability, reachable at a stable in-cluster address, and able to heal itself if a pod dies. That is your job here.
+
+The app is the small public image hashicorp/http-echo:latest. It is a tiny web server that replies with a fixed message. You configure the message and the port it listens on through its container arguments:
+
+
+args: ["-text=esc bash orders", "-listen=:5678"]
+So the container listens on port 5678 and answers every request with esc bash orders.
+
+What to build
+Work with manifests under /root and apply them. Produce:
+
+A Deployment named orders:
+3 replicas
+the pod template labelled app: orders
+one container using image hashicorp/http-echo:latest
+the container args set so it serves the text esc bash orders and listens on port 5678 (as shown above)
+A Service named orders:
+type ClusterIP
+selector app: orders
+port 80, forwarding to the container's target port 5678
+When it works, the Deployment shows 3 ready replicas, the Service has the pods behind it, and a request to http://orders from inside the cluster returns esc bash orders.
+
+Everything here you have already done: Deployments and replicas came from the Deployments and Scaling topics, labels and selectors from the Labels topic, and ClusterIP Services and in-cluster reachability from the Services topic.
+
+Press Submit when the app is deployed and reachable.
